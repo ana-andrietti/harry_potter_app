@@ -10,18 +10,24 @@ class HouseList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      itemCount: House.values.length,
-      itemBuilder: (context, index) {
-        final item = House.values[index];
+    return Scaffold(
+      backgroundColor: Theme.of(context).primaryColor,
+      body: Center(
+        child: GridView.builder(
+          shrinkWrap: true,
+          itemCount: House.values.length,
+          itemBuilder: (context, index) {
+            final item = House.values[index];
 
-        return _ItemList(house: item);
-      },
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 1.0,
-        crossAxisSpacing: 10.0,
-        mainAxisSpacing: 10.0,
+            return _ItemList(house: item);
+          },
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            childAspectRatio: 2,
+            crossAxisSpacing: 0.0,
+            mainAxisSpacing: 0.0,
+          ),
+        ),
       ),
     );
   }
@@ -36,21 +42,28 @@ class _ItemList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: GestureDetector(
+      child: InkWell(
         onTap: () {
           context.goNamed(
             characterListNamedRoute,
             extra: house,
           );
         },
-        child: Row(
+        child: Column(
           children: [
-            Image.asset(
-              'img/${house.name}.webp',
-              height: 60,
+            Container(
+              padding: const EdgeInsets.all(8),
+              color: Colors.white,
               width: 60,
+              height: 60,
+              child: Image.asset(
+                fit: BoxFit.fill,
+                'img/${house.name}.webp',
+                height: 60,
+                width: 60,
+              ),
             ),
-            StandardText(house.name),
+            StandardText(house.name, color: Colors.white),
           ],
         ),
       ),

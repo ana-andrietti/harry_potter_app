@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:harry_potter_app/app_router.dart';
+import 'package:harry_potter_app/presentation/home/home.dart';
 
 void main() {
   runApp(
@@ -12,9 +12,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      routerConfig: routerConfig,
-    );
+    return const HomeScreen();
   }
 }

@@ -37,23 +37,28 @@ class SpellList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => _SpellListState(
-        useCase: Provider.of(context),
-      ),
-      child: Consumer<_SpellListState>(
-        builder: (context, state, child) {
-          return state.loading
-              ? const CircularProgressIndicator()
-              : ListView.builder(
-                  itemCount: state.list.length,
-                  itemBuilder: (context, index) {
-                    final item = state.list[index];
+    return Scaffold(
+      backgroundColor: Theme.of(context).primaryColor,
+      body: ChangeNotifierProvider(
+        create: (context) => _SpellListState(
+          useCase: Provider.of(context, listen: false),
+        ),
+        child: Consumer<_SpellListState>(
+          builder: (context, state, child) {
+            return state.loading
+                ? const Center(
+                    child: CircularProgressIndicator(),
+                  )
+                : ListView.builder(
+                    itemCount: state.list.length,
+                    itemBuilder: (context, index) {
+                      final item = state.list[index];
 
-                    return _ItemList(spell: item);
-                  },
-                );
-        },
+                      return _ItemList(spell: item);
+                    },
+                  );
+          },
+        ),
       ),
     );
   }
@@ -67,17 +72,30 @@ class _ItemList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Row(
-        children: [
-          Column(
+      padding: const EdgeInsets.all(4.0),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.grey,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              StandardText(spell.name ?? ''),
-              StandardText(spell.description ?? ''),
+              StandardText(
+                spell.name ?? '',
+                color: Theme.of(context).primaryColor,
+              ),
+              StandardText(
+                spell.description ?? '',
+                color: Colors.grey.shade700,
+                fontSize: 14,
+                maxLines:2,
+              ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }
